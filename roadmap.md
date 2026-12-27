@@ -21,3 +21,9 @@
 - [x] Connect follower/following counters and repair follow/unfollow and follower removal.
 - [x] Add saved follow-list privacy setting and fix the privacy tests.
 - [x] Verify own/other profile lists and privacy in the preview.
+
+# Community room creation
+- [x] Add a standard-first room creator with optional sample Dialect labeling.
+- [x] Add organizer and staff/artist locked rooms tied to the selected crew role.
+- [x] Persist device-only rooms and messages and test access rules.
+- [x] Verify creation, messaging, reload persistence and locked-room switching in the preview.

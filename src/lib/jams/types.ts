@@ -82,6 +82,8 @@ export interface MapMarker {
   passType?: string
 }
 
+export type RoomAccess = "open" | "organizers" | "staff"
+
 /** Maps to a `chat_channels` row. */
 export interface ChatChannel {
   id: string
@@ -90,6 +92,19 @@ export interface ChatChannel {
   membersOnline?: number
   highlighted?: boolean
   icon?: string
+  /** Device-demo access level; real authorization requires a backend. */
+  access?: RoomAccess
+  dialect?: boolean
+  custom?: boolean
+}
+
+export interface ChatMessage {
+  id: string
+  author: string
+  text: string
+  time: string
+  mine?: boolean
+  pinned?: boolean
 }
 
 /** Maps to a `crew_portals` row — embedded dApp browser / Blink endpoints. */
