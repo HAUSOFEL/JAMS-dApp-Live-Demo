@@ -33,7 +33,6 @@ export function AppModals() {
 
   return (
     <>
-      <ExportWalletSheet open={exportOpen} onClose={() => setExportOpen(false)} />
       {/* Crew Portal / System Menu */}
       <BottomSheet
         open={modal === "menu"}
@@ -180,6 +179,8 @@ export function AppModals() {
           </button>
         </div>
       </BottomSheet>
+
+      <ExportWalletSheet open={exportOpen} onClose={() => setExportOpen(false)} />
 
       {/* Role Switcher */}
       <BottomSheet
