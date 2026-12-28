@@ -6,8 +6,10 @@ import { ProposeJamSheet } from "./propose-jam"
 import { CreatorStudioPanel } from "./creator-studio"
 import { useJams } from "./jams-context"
 import { ExportWalletSheet } from "./wallet/export-wallet-sheet"
+import { AppSettingsSheet } from "./settings/app-settings-sheet"
 import { BlinksIcon, CopyIcon, DashboardIcon, QrScanIcon, TicketIcon, WalletIcon } from "./icons"
 import { CREW_ROLES, getCrewRole } from "@/lib/jams/crew-roles"
+import { useAppSettings } from "@/lib/jams/stores"
 
 export function AppModals() {
   const { modal, closeModal, logout, navigate, showToast, openCrewTool, openBrackets, crewRole, setCrewRole } = useJams()
@@ -15,7 +17,9 @@ export function AppModals() {
   const [showAccountDetails, setShowAccountDetails] = useState(false)
   const [roleOpen, setRoleOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [studio, setStudio] = useState<"live" | "upload" | null>(null)
+  const [appSettings] = useAppSettings()
   const role = getCrewRole(crewRole)
 
   async function copyAddress() {
@@ -78,10 +82,12 @@ export function AppModals() {
                       Copy
                     </button>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] text-muted-foreground">{wallet.chain}</span>
-                    <span className="text-[11px] font-bold text-foreground">{wallet.balanceSol} SOL</span>
-                  </div>
+                  {appSettings.showCryptoDetails ? (
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] text-muted-foreground">{wallet.chain}</span>
+                      <span className="text-[11px] font-bold text-foreground">{wallet.balanceSol} SOL</span>
+                    </div>
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => setExportOpen(true)}
@@ -172,13 +178,19 @@ export function AppModals() {
 
           <button
             type="button"
-            onClick={() => showToast("Opening settings...")}
+            onClick={() => setSettingsOpen(true)}
             className="w-full rounded-xl border border-border px-4 py-3 text-sm font-bold text-foreground"
           >
             App Settings
           </button>
         </div>
       </BottomSheet>
+
+      <AppSettingsSheet
+        open={modal === "menu" && settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        onBackupWallet={() => setExportOpen(true)}
+      />
 
       <ExportWalletSheet open={exportOpen} onClose={() => setExportOpen(false)} />
 

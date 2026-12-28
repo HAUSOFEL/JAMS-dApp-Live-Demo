@@ -1,6 +1,6 @@
 import { describe, test } from "node:test"
 import assert from "node:assert/strict"
-import { approximateHubFromTimeZone, getHub, nearestHub, nearestJamHub, parseSavedLocation } from "./location"
+import { approximateHubFromTimeZone, formatDistance, getHub, nearestHub, nearestJamHub, parseSavedLocation } from "./location"
 
 describe("location discovery", () => {
   test("precise coordinates resolve to the closest sample city", () => {
@@ -23,5 +23,11 @@ describe("location discovery", () => {
     assert.equal(parseSavedLocation({ hubId: "unknown", accuracy: "manual" }), null)
     assert.equal(parseSavedLocation({ hubId: "kw", accuracy: "invalid" }), null)
     assert.equal(parseSavedLocation(null), null)
+  })
+})
+describe("distance display preference", () => {
+  test("uses kilometres by default and converts to miles", () => {
+    assert.equal(formatDistance(100, "km"), "100 km")
+    assert.equal(formatDistance(100, "mi"), "62 mi")
   })
 })

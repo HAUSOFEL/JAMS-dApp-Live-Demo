@@ -27,3 +27,8 @@
 - [x] Add organizer and staff/artist locked rooms tied to the selected crew role.
 - [x] Persist device-only rooms and messages and test access rules.
 - [x] Verify creation, messaging, reload persistence and locked-room switching in the preview.
+
+# App Settings
+- [x] Add phone-contained settings above Crew Portal for location, units, notifications, privacy, Reels and Solana details.
+- [x] Connect wallet backup and a confirmation-based sample reset that preserves the wallet.
+- [x] Verify preferences, nested sheets, reload persistence and reset behavior in the preview.

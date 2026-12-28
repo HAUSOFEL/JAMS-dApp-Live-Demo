@@ -1,4 +1,5 @@
 export type LocationAccuracy = "precise" | "approximate" | "manual"
+export type DistanceUnit = "km" | "mi"
 
 export interface CityHub {
   id: string
@@ -76,4 +77,9 @@ export function nearestJamHub(from: CityHub) {
     distanceKm(from.lat, from.lng, h.lat, h.lng) < distanceKm(from.lat, from.lng, best.lat, best.lng) ? h : best,
   )
   return { hub, km: Math.round(distanceKm(from.lat, from.lng, hub.lat, hub.lng)) }
+}
+
+export function formatDistance(km: number, unit: DistanceUnit) {
+  const value = unit === "mi" ? km * 0.621371 : km
+  return `${Math.round(value).toLocaleString()} ${unit}`
 }

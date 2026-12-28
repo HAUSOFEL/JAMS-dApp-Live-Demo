@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { CloseIcon } from "../icons"
 import {
@@ -7,31 +7,49 @@ import {
   getHub,
   nearestHub,
   nearestJamHub,
+  formatDistance,
   parseSavedLocation,
   type UserLocation,
 } from "@/lib/jams/location"
+import { useAppSettings } from "@/lib/jams/stores"
 
 const STORAGE_KEY = "jams.userLocation"
+const locationListeners = new Set<() => void>()
+let locationLoaded = false
+let storedLocation: UserLocation | null = null
+
+function readLocation() {
+  if (locationLoaded || typeof window === "undefined") return storedLocation
+  locationLoaded = true
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) storedLocation = parseSavedLocation(JSON.parse(raw))
+  } catch {}
+  return storedLocation
+}
+
+function subscribeLocation(listener: () => void) {
+  locationListeners.add(listener)
+  return () => { locationListeners.delete(listener) }
+}
 
 export function useUserLocation() {
-  const [location, setLocation] = useState<UserLocation | null>(null)
+  const location = useSyncExternalStore(subscribeLocation, readLocation, () => null)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) setLocation(parseSavedLocation(JSON.parse(raw)))
-    } catch {}
     setReady(true)
   }, [])
 
   const save = (loc: UserLocation) => {
     const safe = parseSavedLocation(loc)
     if (!safe) return
-    setLocation(safe)
+    storedLocation = safe
+    locationLoaded = true
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(safe))
     } catch {}
+    locationListeners.forEach((listener) => listener())
   }
   return { location, ready, save }
 }
@@ -55,6 +73,7 @@ export function LocationPill({ location, onClick }: { location: UserLocation | n
 }
 
 export function NoJamsBanner({ location, onPropose }: { location: UserLocation; onPropose: () => void }) {
+  const [settings] = useAppSettings()
   const hub = getHub(location.hubId)
   if (hub.hasJams) return null
   const near = nearestJamHub(hub)
@@ -62,7 +81,7 @@ export function NoJamsBanner({ location, onPropose }: { location: UserLocation; 
     <div className="rounded-2xl border border-gold/50 bg-surface/95 p-3 text-[11px] shadow-lg backdrop-blur">
       <p className="font-extrabold text-foreground">No sample jams in {hub.city} yet</p>
       <p className="mt-0.5 text-muted-foreground">
-        Showing samples from {near.hub.city}, about {near.km.toLocaleString()} km away. Local event listings aren't connected yet.
+        Showing samples from {near.hub.city}, about {formatDistance(near.km, settings.distanceUnit)} away. Local event listings aren't connected yet.
       </p>
       <Button
         type="button"
