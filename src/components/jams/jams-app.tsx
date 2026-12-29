@@ -1,4 +1,5 @@
 
+import { useSearch } from "@tanstack/react-router"
 import { BottomNav } from "./bottom-nav"
 import { JamsProvider, useJams } from "./jams-context"
 import { AppModals } from "./modals"
@@ -15,6 +16,7 @@ import { ProfileView } from "./views/profile-view"
 import { ReelsView } from "./views/reels-view"
 import { BattleBracketDrawer } from "./bracket/battle-bracket-panel"
 import { EventDetailOverlay } from "./map/event-detail-overlay"
+import { SearchScreen } from "./search/search-screen"
 
 /** Views that render their own full-bleed layout (no padded scroll wrapper). */
 const FULL_BLEED = new Set(["reels", "map", "profile"])
@@ -40,6 +42,7 @@ function ActiveView() {
 
 function Shell() {
   const { authed, profileCreatorId } = useJams()
+  const search = useSearch({ from: "/" })
 
   return (
     <div
@@ -60,6 +63,7 @@ function Shell() {
       {authed ? <CrewTools /> : null}
       {authed ? <BattleBracketDrawer /> : null}
       <AppModals />
+      {authed && search.discover === "1" ? <SearchScreen /> : null}
       <Toast />
     </div>
   )

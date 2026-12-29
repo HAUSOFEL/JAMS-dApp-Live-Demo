@@ -12,6 +12,7 @@ import { useProfileEdits, useReelsMuted, useSavedHighlights } from "@/lib/jams/s
 import { appUrl, shareLink, shareToastText } from "@/lib/jams/share";
 import { Volume2, VolumeX } from "lucide-react";
 import { HIGHLIGHTS, HighlightViewer, agoLabel, highlightSlides, storySlides, type Slide } from "../profile/highlight-viewer";
+import { SearchTrigger } from "../search/search-trigger";
 import {
   BookmarkIcon,
   ChevronLeftIcon,
@@ -20,7 +21,6 @@ import {
   HeartIcon,
   PinIcon,
   ReelsIcon,
-  SearchIcon,
   ShareIcon,
   TicketIcon,
   TipIcon,
@@ -140,14 +140,7 @@ export function ProfileView({ creatorId, showBack = true }: { creatorId: string;
     <div className="animate-slide-in-right absolute inset-0 z-30 flex flex-col bg-background">
       {/* Search bar */}
       <div className="shrink-0 px-4 pt-3 pb-2">
-        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/80 px-4 py-2 backdrop-blur-md">
-          <SearchIcon className="h-4 w-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search creators, reels, or tags..."
-            className="flex-1 border-0 bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
-          />
-        </div>
+        <SearchTrigger />
       </div>
 
       {/* Header */}

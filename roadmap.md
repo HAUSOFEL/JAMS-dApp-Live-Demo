@@ -32,3 +32,8 @@
 - [x] Add phone-contained settings above Crew Portal for location, units, notifications, privacy, Reels and Solana details.
 - [x] Connect wallet backup and a confirmation-based sample reset that preserves the wallet.
 - [x] Verify preferences, nested sheets, reload persistence and reset behavior in the preview.
+
+# Search and hashtag discovery
+- [ ] Add full-screen TikTok-style search from Reels and Profile with live suggestions.
+- [ ] Add creator-first results, media grids, hashtags, places, and device-saved recent searches.
+- [ ] Test filtering, result actions, URL state, persistence, and phone-frame containment.

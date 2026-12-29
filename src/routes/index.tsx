@@ -6,6 +6,14 @@ const description =
   "Live breaking jams, reels, creator profiles, community chat, interactive maps and on-chain Solana Blinks in one urban culture engine.";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    ...(search["discover"] === "1" ? { discover: "1" as const } : {}),
+    ...(typeof search["q"] === "string" ? { q: search["q"].slice(0, 80) } : {}),
+    ...(typeof search["searchTab"] === "string" ? { searchTab: search["searchTab"] } : {}),
+    ...(typeof search["profile"] === "string" ? { profile: search["profile"] } : {}),
+    ...(typeof search["reel"] === "string" ? { reel: search["reel"] } : {}),
+    ...(typeof search["post"] === "string" ? { post: search["post"] } : {}),
+  }),
   head: () => ({
     meta: [
       { title },

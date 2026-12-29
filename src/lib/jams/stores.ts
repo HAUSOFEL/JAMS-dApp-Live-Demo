@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react"
 import type { DistanceUnit } from "./location"
+import { updateRecentSearches, validateRecentSearches } from "./search"
 
 function createStore<T>(initial: T, storageKey?: string, validate?: (v: unknown) => T | null) {
   let value = initial
@@ -88,6 +89,7 @@ export const SAMPLE_RESET_KEYS = [
   "jams.myHighlights",
   "jams.profileEdits",
   "jams.reelsMuted",
+  "jams.recentSearches",
   "jams.userLocation",
 ] as const
 
@@ -158,4 +160,13 @@ export function useSavedHighlights() {
     return !exists
   }
   return [saved, toggle] as const
+}
+
+/** Recent discovery queries stay on this device and are cleared by sample reset. */
+const recentSearchStore = createStore<string[]>([], "jams.recentSearches", validateRecentSearches)
+export function useRecentSearches() {
+  const recent = useSyncExternalStore(recentSearchStore.subscribe, recentSearchStore.get, () => recentSearchStore.initial)
+  const remember = (query: string) => recentSearchStore.set(updateRecentSearches(recentSearchStore.get(), query))
+  const clear = () => recentSearchStore.set([])
+  return { recent, remember, clear }
 }
